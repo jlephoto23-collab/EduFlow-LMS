@@ -1,14 +1,13 @@
-# EduFlow LMS — Render Static Site
-# Dashboard: New → Blueprint → connect this repo
-# Or: New → Static Site with the settings below
+# EduFlow LMS — Render Static Site Blueprint
+# Deploy: https://dashboard.render.com → New → Blueprint → this repo
 
 services:
   - type: web
     name: eduflow-lms
     runtime: static
-    repo: https://github.com/jlephoto23-collab/EduFlow-LMS
+    plan: free
     branch: main
-    buildCommand: "echo 'Static site — no build required'"
+    buildCommand: "echo Static site ready"
     staticPublishPath: .
     routes:
       - type: rewrite
@@ -22,5 +21,8 @@ services:
         name: Cache-Control
         value: "no-cache"
       - path: /js/*
+        name: Cache-Control
+        value: "public, max-age=0, must-revalidate"
+      - path: /css/*
         name: Cache-Control
         value: "public, max-age=0, must-revalidate"
