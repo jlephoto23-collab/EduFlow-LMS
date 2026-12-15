@@ -1,0 +1,26 @@
+/** Force product name even if HTML was cached as EduFlow */
+(function forcePurposeBridgeBrand() {
+  const FULL = 'Purpose Bridge Learning Solution';
+  const SHORT = 'Purpose Bridge';
+  try { document.title = FULL; } catch (_) {}
+  const nameEl = document.querySelector('.brand-name');
+  if (nameEl) nameEl.textContent = SHORT;
+  const mark = document.querySelector('.brand-mark');
+  if (mark) mark.textContent = 'P';
+  const sub = document.getElementById('brand-sub');
+  if (sub && (!sub.textContent || /EduFlow|Skills development/i.test(sub.textContent))) {
+    sub.textContent = 'Learning Solution';
+  }
+  const splashTitle = document.querySelector('.splash-title');
+  if (splashTitle) splashTitle.textContent = FULL;
+  const splashLogo = document.querySelector('#splash .splash-logo');
+  if (splashLogo) splashLogo.textContent = 'P';
+  const metaApple = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+  if (metaApple) metaApple.setAttribute('content', SHORT);
+  // Rewrite any leftover EduFlow labels in static auth copy once
+  document.querySelectorAll('.view-lead, .page-title, h1, h2').forEach((el) => {
+    if (el && el.childElementCount === 0 && /EduFlow/i.test(el.textContent || '')) {
+      el.textContent = (el.textContent || '').replace(/EduFlow/gi, SHORT);
+    }
+  });
+})();
