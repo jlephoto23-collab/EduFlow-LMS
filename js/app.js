@@ -9,7 +9,7 @@ const v = '20261215b';
 
 try {
   const parts = await Promise.all(
-    ['c0.txt', 'c1.txt', 'c2.txt', 'c3.txt', 'c4.txt', 'c5.txt', 'c6.txt'].map((n) =>
+    ['c0.txt', 'c1.txt', 'c2.txt', 'c3.txt', 'c4.txt', 'c5.txt', 'c6.txt', 'c7.txt'].map((n) =>
       fetch(new URL(n + '?v=' + v, base)).then((r) => {
         if (!r.ok) throw new Error('Failed to load ' + n + ' (' + r.status + ')');
         return r.text();

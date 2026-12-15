@@ -1,5 +1,5 @@
 /**
- * EduFlow data store — self-contained for GitHub Pages deploy
+ * Purpose Bridge Learning Solution — data store (GitHub Pages)
  */
 export const KEYS = {
   users: 'ef_users', session: 'ef_session', courses: 'ef_courses', enrolments: 'ef_enrolments',
@@ -144,7 +144,7 @@ function runMinimalSeed() {
     { id: 'pay1', learnerId: 'u_l1', courseId: 'c_pm4', amountZAR: 12500, status: 'paid', at: new Date().toISOString(), method: 'EFT' },
   ], { silent: true });
   save('ef_seed_ver', 13, { silent: true });
-  save('ef_settings', { providerName: 'EduFlow Skills Academy', contactEmail: 'admin@eduflow.test', city: 'Johannesburg' }, { silent: true });
+  save('ef_settings', { providerName: 'Purpose Bridge Learning Solution', contactEmail: 'admin@eduflow.test', city: 'Johannesburg' }, { silent: true });
 }
 
 export async function seedIfNeeded() {
@@ -177,6 +177,12 @@ export async function seedIfNeeded() {
       users.unshift(defaultUsers()[0]);
       save(KEYS.users, users, { silent: true });
     }
+    // Keep provider display name current
+    try {
+      const settings = load('ef_settings', {});
+      settings.providerName = 'Purpose Bridge Learning Solution';
+      save('ef_settings', settings, { silent: true });
+    } catch (_) {}
     return;
   }
   runMinimalSeed();

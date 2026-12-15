@@ -1,0 +1,20 @@
+/** Brand: Purpose Bridge Learning Solution */
+function renderAbout() {
+  const s = getSession();
+  const certs = (typeof getCertificates === 'function' ? getCertificates() : []).filter((c) => s && c.learnerId === s.id);
+  let certHtml = '';
+  if (certs.length) {
+    certHtml = '<div class="content-block mt-3"><h3 class="h6">Your certificates</h3>' +
+      certs.map((c) => '<p class="mb-1"><span class="badge-soft badge-ok">' + escapeHtml(c.status || 'eligible') + '</span> ' +
+        escapeHtml(c.programme || '') + ' · ' + escapeHtml(c.code || '') + '</p>').join('') + '</div>';
+  }
+  content().innerHTML = pageNavBar({ backLabel: 'Back to Home' }) +
+    '<h2 class="page-title">About Purpose Bridge</h2>' +
+    '<div class="content-block"><p class="mb-2"><strong>Purpose Bridge Learning Solution</strong> — applications, fees, modules, attendance, and grading for training providers.</p>' +
+    '<p class="mb-0"><strong>Demo logins</strong><br>Admin: admin@eduflow.test / admin123<br>Facilitator: facilitator@eduflow.test / facil123<br>Learner: learner1@gmail.com / learner123</p></div>' +
+    certHtml +
+    (s ? '<button class="btn btn-outline-light w-100 mt-3" id="btn-logout-about">Sign out</button>' : '');
+  wirePageNav(goHome);
+  document.getElementById('btn-logout-about')?.addEventListener('click', logout);
+  focusPageHeading();
+}
