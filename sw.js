@@ -1,5 +1,5 @@
-/* EduFlow LMS — network-first for JS so deploys show without hard cache clear */
-const CACHE = 'eduflow-v5';
+/* EduFlow LMS — network-first for JS */
+const CACHE = 'eduflow-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -24,7 +24,7 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  if (url.pathname.includes('/js/') || url.pathname.endsWith('.js') || url.pathname.endsWith('.txt')) {
+  if (url.pathname.includes('/js/') || url.pathname.endsWith('.js') || url.pathname.endsWith('.txt') || url.pathname.includes('/css/')) {
     e.respondWith(
       fetch(e.request).then((res) => res).catch(() => caches.match(e.request))
     );

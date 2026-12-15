@@ -1,0 +1,153 @@
+/** Global navigation — works even if per-element listeners were missed */
+
+// Expose core APIs for debugging and delegated handlers
+(function exposeGlobals() {
+  const names = [
+    'showView', 'showLogin', 'showApp', 'showRegisterPanel', 'showVerifyPanel',
+    'showApplicationStep', 'goToVerifyStep', 'renderCatalog', 'renderCourseDetail',
+    'renderLearnerHome', 'renderAdminHome', 'renderLiveSessions', 'renderPayments',
+    'renderGrading', 'renderAbout', 'openLesson', 'goHome', 'setNavActive',
+    'renderBottomNav', 'logout', 'login', 'getSession', 'getCourses', 'getCourse',
+  ];
+  names.forEach((n) => {
+    try {
+      if (typeof eval(n) === 'function') globalThis[n] = eval(n);
+    } catch (_) {}
+  });
+})();
+
+function efClosest(el, sel) {
+  while (el && el !== document) {
+    if (el.matches && el.matches(sel)) return el;
+    el = el.parentElement;
+  }
+  return null;
+}
+
+function efHandleNavClick(e) {
+  const t = e.target;
+  if (!t || t.closest?.('input, textarea, select, label')) return;
+
+  // Auth links
+  const reg = efClosest(t, '#btn-register');
+  if (reg) {
+    e.preventDefault();
+    if (typeof showRegisterPanel === 'function') showRegisterPanel();
+    return;
+  }
+  const toLogin = efClosest(t, '#btn-show-login-from-reg, #btn-show-login-from-verify, #btn-show-login');
+  if (toLogin) {
+    e.preventDefault();
+    if (toLogin.id === 'btn-show-login' && typeof logout === 'function') logout();
+    else if (typeof showLogin === 'function') showLogin();
+    return;
+  }
+
+  // Bottom nav
+  const navBtn = efClosest(t, '#bottom-nav [data-nav], .nav-item[data-nav]');
+  if (navBtn) {
+    e.preventDefault();
+    const k = navBtn.getAttribute('data-nav');
+    const s = typeof getSession === 'function' ? getSession() : null;
+    if (!s) return;
+    if (typeof setNavActive === 'function') setNavActive(k);
+    if (k === 'home') {
+      if (typeof isStaff === 'function' && isStaff(s)) renderAdminHome?.();
+      else renderLearnerHome?.();
+    } else if (k === 'courses') renderCatalog?.();
+    else if (k === 'live') renderLiveSessions?.();
+    else if (k === 'payments') renderPayments?.();
+    else if (k === 'grade') renderGrading?.();
+    else if (k === 'more') renderAbout?.();
+    return;
+  }
+
+  // Course cards
+  const open = efClosest(t, '[data-open]');
+  if (open) {
+    e.preventDefault();
+    const id = open.getAttribute('data-open');
+    if (id && typeof renderCourseDetail === 'function') renderCourseDetail(id);
+    return;
+  }
+  const dataId = efClosest(t, '[data-id]');
+  if (dataId && dataId.classList.contains('list-link')) {
+    e.preventDefault();
+    const id = dataId.getAttribute('data-id');
+    if (id && typeof renderCourseDetail === 'function') renderCourseDetail(id);
+    return;
+  }
+
+  // Lessons
+  const lesson = efClosest(t, '[data-lesson]');
+  if (lesson) {
+    e.preventDefault();
+    const lid = lesson.getAttribute('data-lesson');
+    if (lid && typeof openLesson === 'function') openLesson(lid);
+    return;
+  }
+
+  // Apply / pay buttons (ids)
+  if (efClosest(t, '#btn-apply-here')) {
+    e.preventDefault();
+    const courseId = document.querySelector('.course-hero')?.dataset?.courseId
+      || (typeof window.__efCourseId === 'string' ? window.__efCourseId : null);
+    // Prefer renderApplyInApp if available
+    if (typeof renderApplyInApp === 'function' && courseId) renderApplyInApp(courseId);
+    else if (typeof showApplicationStep === 'function') showApplicationStep(getSession?.());
+    return;
+  }
+  if (efClosest(t, '#btn-pay-now')) {
+    e.preventDefault();
+    if (typeof setNavActive === 'function') setNavActive('payments');
+    if (typeof renderPayments === 'function') renderPayments();
+    return;
+  }
+}
+
+// Single delegated listener (capture so it runs even if something stops bubble)
+if (!window.__efNavWired) {
+  window.__efNavWired = true;
+  document.addEventListener('click', efHandleNavClick, true);
+}
+
+// Ensure login form always wired
+(function wireLoginOnce() {
+  const form = document.getElementById('login-form');
+  if (!form || form.dataset.efLogin === '1') return;
+  form.dataset.efLogin = '1';
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    try { if (typeof ensureDemoEnrolments === 'function') ensureDemoEnrolments(); } catch (_) {}
+    const email = document.getElementById('email')?.value?.trim() || '';
+    const password = document.getElementById('password')?.value || '';
+    if (typeof login !== 'function') return;
+    const result = login(email, password);
+    const err = document.getElementById('login-error');
+    if (!result.ok) {
+      if (err) { err.textContent = result.message || 'Sign in failed'; err.classList.remove('d-none'); }
+      return;
+    }
+    if (err) err.classList.add('d-none');
+    if (typeof showApp === 'function') showApp();
+  });
+})();
+
+// Demo fill buttons (extra safety)
+(function wireDemo() {
+  document.querySelectorAll('.demo-fill').forEach((btn) => {
+    if (btn.dataset.efDemo === '1') return;
+    btn.dataset.efDemo = '1';
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const email = btn.getAttribute('data-email') || '';
+      const pass = btn.getAttribute('data-pass') || '';
+      const em = document.getElementById('email');
+      const pw = document.getElementById('password');
+      if (em) em.value = email;
+      if (pw) pw.value = pass;
+      const st = document.getElementById('demo-fill-status');
+      if (st) st.textContent = '✓ Credentials filled — press Sign in';
+    });
+  });
+})();
