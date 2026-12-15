@@ -1,7 +1,7 @@
 {
-  "name": "EduFlow LMS",
-  "short_name": "EduFlow",
-  "description": "Learning Management System for training providers — applications, modules, assessments, results",
+  "name": "Purpose Bridge Learning Solution",
+  "short_name": "Purpose Bridge",
+  "description": "Learning management for training providers — applications, modules, assessments, and results",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

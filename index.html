@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>EduFlow LMS</title>
+  <title>Purpose Bridge Learning Solution</title>
   <meta name="theme-color" content="#0f172a" id="meta-theme-color">
   <script>
     (function () {
@@ -18,35 +18,35 @@
   </script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="EduFlow">
-  <meta name="description" content="EduFlow — mid-level LMS for training providers.">
+  <meta name="apple-mobile-web-app-title" content="Purpose Bridge">
+  <meta name="description" content="Purpose Bridge Learning Solution — applications, modules, assessments, and results for training providers.">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon.svg">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261215a">
-  <link rel="stylesheet" href="css/onboard.css?v=20261215a">
-  <link rel="stylesheet" href="css/views.css?v=20261215a">
-  <link rel="stylesheet" href="css/mobile.css?v=20261215a">
-  <style>.splash-title{font-size:1.5rem;font-weight:800;margin:.35rem 0}</style>
+  <link rel="stylesheet" href="css/styles.css?v=20261215b">
+  <link rel="stylesheet" href="css/onboard.css?v=20261215b">
+  <link rel="stylesheet" href="css/views.css?v=20261215b">
+  <link rel="stylesheet" href="css/mobile.css?v=20261215b">
+  <style>.splash-title{font-size:1.35rem;font-weight:800;margin:.35rem 0;text-align:center;padding:0 .75rem}</style>
 </head>
 <body>
   <a class="skip-link" href="#main-shell" id="skip-to-content">Skip to main content</a>
   <div id="sr-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <div id="splash" aria-hidden="true">
-    <div class="splash-logo">E</div>
-    <p class="splash-title">EduFlow</p>
+    <div class="splash-logo">P</div>
+    <p class="splash-title">Purpose Bridge Learning Solution</p>
     <p>Skills development · Enrol · Learn · Assess</p>
     <div class="spinner"></div>
   </div>
 
   <header class="topbar" role="banner">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">E</span>
-      <span class="brand-name">EduFlow</span>
-      <span class="brand-sub" id="brand-sub">Skills development · Enrol · Learn · Assess</span>
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span class="brand-name">Purpose Bridge</span>
+      <span class="brand-sub" id="brand-sub">Learning Solution</span>
     </div>
     <div class="topbar-actions">
       <div class="topbar-status" id="syncStatus" title="Data syncs across open tabs">
@@ -63,7 +63,7 @@
     <section id="view-signin" class="view is-active" aria-label="Sign in">
       <div class="card auth-card">
         <h1 class="view-title">Sign in</h1>
-        <p class="view-lead">Train. Track. Prove competence — one place for applications, fees, modules, and grading.</p>
+        <p class="view-lead">Purpose Bridge Learning Solution — applications, fees, modules, and grading in one place.</p>
         <form id="login-form">
           <div class="field-group">
             <label class="form-label" for="email">Email</label>
@@ -133,7 +133,7 @@
             </div>
           </div>
           <div id="reg-error" class="alert alert-danger d-none py-2" role="alert"></div>
-          <button type="submit" class="btn btn-primary btn-lg w-100">Create account & continue</button>
+          <button type="submit" class="btn btn-primary btn-lg w-100">Create account &amp; continue</button>
         </form>
         <p class="text-center mt-3 mb-0"><a href="#" id="btn-show-login-from-reg" class="auth-link">Already have an account? Sign in</a></p>
       </div>
@@ -151,7 +151,7 @@
             <input type="text" id="verify-code" class="form-control form-control-lg" inputmode="numeric" maxlength="6" required placeholder="6-digit code" autocomplete="one-time-code">
           </div>
           <div id="verify-error" class="alert alert-danger d-none py-2" role="alert"></div>
-          <button type="submit" class="btn btn-primary btn-lg w-100">Verify & continue</button>
+          <button type="submit" class="btn btn-primary btn-lg w-100">Verify &amp; continue</button>
         </form>
         <p class="text-center mt-3 mb-1"><a href="#" id="btn-resend-code" class="auth-link">Resend code</a></p>
         <p class="text-center mb-0"><a href="#" id="btn-show-login-from-verify" class="auth-link">Back to sign in</a></p>
@@ -226,7 +226,7 @@
   <div id="apply-panel" class="d-none" aria-hidden="true"></div>
   <span id="verify-email-label" class="d-none" aria-hidden="true"></span>
 
-  <script type="module" src="js/app.js?v=20261215a"></script>
+  <script type="module" src="js/app.js?v=20261215b"></script>
   <script>
     setTimeout(function () {
       var s = document.getElementById('splash');
@@ -249,7 +249,7 @@
     });
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=20261215a').catch(function () {});
+        navigator.serviceWorker.register('./sw.js?v=20261215b').catch(function () {});
       });
     }
   </script>
